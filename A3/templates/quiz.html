@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="container">
+    <div id="quiz-container">
+        <div id="progress" class="progress-wrapper" aria-live="polite">
+            <div id="progress-text">Question 0 of 0</div>
+            <div class="progress-bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+                <div id="progress-fill" class="progress-fill" style="width: 0%;"></div>
+            </div>
+        </div>
+        <div id="question"></div>
+        <div id="options"></div>
+        <div id="feedback" class="hidden">
+            <div id="feedback-text"></div>
+            <div id="explanation"></div>
+            <div id="time-taken"></div>
+            <div id="score-info"></div>
+        </div>
+    </div>
+</div>
+{% endblock %}

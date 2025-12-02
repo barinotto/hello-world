@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="container">
+    <h1>✨ Quiz Results ✨</h1>
+    <div class="results">
+        <div class="score-summary">
+            <p>🎯 Final Score: {{ score }}/{{ total_questions }}</p>
+            <p>⭐ Bonus Points: {{ bonus_points }}</p>
+            <p>🌟 Total Score with Bonus: {{ total_score }}</p>
+            <p>⏱️ Total Time: {{ total_time }} seconds</p>
+        </div>
+        
+        <div class="navigation-buttons">
+            <form action="/reset" method="GET" style="display: inline;">
+                <button type="submit" class="button secondary">Play Again! 🎮</button>
+            </form>
+        </div>
+        
+        {% if correct_answers %}
+        <div class="correct-answers">
+            <h2>🎉 Correct Answers:</h2>
+            <ol>
+                {% for question in correct_answers %}
+                <li>✅ {{ question }}</li>
+                {% endfor %}
+            </ol>
+        </div>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}
