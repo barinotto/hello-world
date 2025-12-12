@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="card"
+    style="text-align: center; color:rgb(49, 27, 3);">
+    <h2>Aloha!</h2>
+    <p>This web app helps you decide if you should follow a <strong>75 Hard</strong>, <strong>Medium</strong>, or <strong>Soft</strong> style challenge.</p>
+    <p>Take a short quiz, get a recommendation, and then log your daily progress.</p>
+    <p><a href="{{ url_for('quiz') }}">Start the quiz &rarr;</a></p>
+</div>
+{% endblock %}

@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Ben's WebApp :D</title>
+    <style>
+        body {
+            background-color: #49ab92;
+            font-family: Arial, sans-serif;
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 1.5rem;
+        }
+
+        header, nav, main, footer {
+            margin-bottom: 1.5rem;
+        }
+
+        /* Glassy Apple-style nav buttons */
+        .nav-btn {
+            margin-right: 1rem;
+            padding: 0.45rem 1rem;
+            border-radius: 12px;
+            text-decoration: none;
+            font-weight: 600;
+            display: inline-block;
+
+            background: rgba(255, 255, 255, 0.25);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+
+            border: 1px solid rgba(255, 255, 255, 0.35);
+            color: #ffffff;
+
+            transition: all 0.25s ease;
+        }
+
+        .nav-btn:hover {
+            background: rgba(255, 255, 255, 0.35);
+            border-color: rgba(255, 255, 255, 0.65);
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.18);
+        }
+
+        .nav-btn-active {
+            background: rgba(255, 255, 255, 0.5);
+            border-color: rgba(255, 255, 255, 0.7);
+            color: #000;
+        }
+
+        /* 🍏 Apple/macOS frosted glass card */
+        .card {
+            padding: 1rem;
+            border-radius: 14px;
+
+            /* Glass effect */
+            background: rgba(255, 255, 255, 0.30);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+
+            border: 1px solid rgba(255, 255, 255, 0.4);
+            box-shadow: 0 4px 15px rgba(0,0,0,0.12);
+
+            transition: all 0.25s ease;
+            margin-bottom: 1rem;
+        }
+
+        .card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.16);
+        }
+
+        /* Table for stats page */
+        .table {
+            border-collapse: collapse;
+            width: 100%;
+        }
+        .table th, .table td {
+            border: 1px solid rgba(255, 255, 255, 0.4);
+            padding: 0.5rem;
+            text-align: center;
+            background: rgba(255, 255, 255, 0.25);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+        }
+    </style>
+</head>
+<body>
+
+<header style="background: #141d2f; padding: 1rem 2rem; display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #1f2937;">
+    <h1 style="margin: 0; font-size: 1.5rem; color: #54cb60;">75 Day Challenge</h1>
+
+    <div style="color: #ebeef5; font-size: 0.9rem;">
+        {% if session.get("user_email") %}
+            Logged in as <strong>{{ session.get("user_name") }}</strong>
+            &nbsp;|&nbsp;
+            <a href="{{ url_for('logout') }}" style="color: #a5b4fc; text-decoration: none;">Logout</a>
+        {% else %}
+            <a href="{{ url_for('login') }}" style="color: #a5b4fc; text-decoration: none;">Login</a>
+            &nbsp;|&nbsp;
+            <a href="{{ url_for('signup') }}" style="color: #a5b4fc; text-decoration: none;">Sign Up</a>
+        {% endif %}
+    </div>
+</header>
+
+<nav style="
+    padding: 0.75rem 1rem;
+    border-radius: 14px;
+    background: rgba(255, 255, 255, 0.15);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+    border: 1px solid rgba(255, 255, 255, 0.25);
+">
+    <a href="{{ url_for('index') }}" class="nav-btn">Home</a>
+
+    {% if session.get("user_email") %}
+        <a href="{{ url_for('quiz') }}" class="nav-btn">Take Quiz</a>
+        <a href="{{ url_for('log_progress') }}" class="nav-btn">Log Progress</a>
+        <a href="{{ url_for('stats') }}" class="nav-btn">View Stats</a>
+    {% endif %}
+</nav>
+
+<main>
+    {% block content %}{% endblock %}
+</main>
+
+<footer style="text-align: center;">
+    <p>&copy; {{ 2025 }} Ben Barinotto ITM_352 :D</p>
+</footer>
+
+</body>
+</html>

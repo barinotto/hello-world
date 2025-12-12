@@ -1,0 +1,135 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="card">
+    <h2>Fitness Challenge Quiz</h2>
+    <p>Answer these questions to find out whether you should do the 75 Hard, Medium, or Soft challenge.</p>
+
+    <form method="post" action="{{ url_for('quiz') }}">
+
+        <!-- Q1 -->
+        <p><strong>1. What is your primary goal right now?</strong></p>
+        <label>
+            <input type="radio" name="q1" value="3" required>
+            Extreme body transformation / strict discipline
+        </label><br>
+        <label>
+            <input type="radio" name="q1" value="2">
+            Build strong habits and improve health
+        </label><br>
+        <label>
+            <input type="radio" name="q1" value="1">
+            Ease into movement and get more active
+        </label>
+
+        <!-- Q2 -->
+        <p><strong>2. How much time can you realistically dedicate each day?</strong></p>
+        <label>
+            <input type="radio" name="q2" value="3" required>
+            90+ minutes per day
+        </label><br>
+        <label>
+            <input type="radio" name="q2" value="2">
+            45–60 minutes per day
+        </label><br>
+        <label>
+            <input type="radio" name="q2" value="1">
+            20–30 minutes per day
+        </label>
+
+        <!-- Q3 -->
+        <p><strong>3. How consistent have you been with fitness routines in the past?</strong></p>
+        <label>
+            <input type="radio" name="q3" value="3" required>
+            Very consistent – I stick to strict routines
+        </label><br>
+        <label>
+            <input type="radio" name="q3" value="2">
+            Somewhat consistent – I fall off sometimes
+        </label><br>
+        <label>
+            <input type="radio" name="q3" value="1">
+            Not consistent – I’m rebuilding from scratch
+        </label>
+
+        <!-- Q4 -->
+        <p><strong>4. How mentally prepared are you for a no-cheat diet for the entire challenge?</strong></p>
+        <label>
+            <input type="radio" name="q4" value="3" required>
+            I can commit to no cheats at all
+        </label><br>
+        <label>
+            <input type="radio" name="q4" value="2">
+            I can mostly eat clean with occasional treats
+        </label><br>
+        <label>
+            <input type="radio" name="q4" value="1">
+            I need flexibility and balanced meals
+        </label>
+
+        <!-- Q5 -->
+        <p><strong>5. How intense do you want your workouts to feel?</strong></p>
+        <label>
+            <input type="radio" name="q5" value="3" required>
+            Very intense – push myself daily
+        </label><br>
+        <label>
+            <input type="radio" name="q5" value="2">
+            Moderate intensity – challenging but doable
+        </label><br>
+        <label>
+            <input type="radio" name="q5" value="1">
+            Light–moderate – focus on building habits
+        </label>
+
+        <!-- Q6 -->
+        <p><strong>6. How comfortable are you with daily tracking tasks (water, reading, photos)?</strong></p>
+        <label>
+            <input type="radio" name="q6" value="3" required>
+            Daily tracking is easy for me
+        </label><br>
+        <label>
+            <input type="radio" name="q6" value="2">
+            I can do most tasks but may forget sometimes
+        </label><br>
+        <label>
+            <input type="radio" name="q6" value="1">
+            I struggle with daily tracking and want small steps
+        </label>
+
+        <!-- Q7 -->
+        <p><strong>7. How would you describe your current stress level?</strong></p>
+        <label>
+            <input type="radio" name="q7" value="3" required>
+            Low – I can handle a demanding routine
+        </label><br>
+        <label>
+            <input type="radio" name="q7" value="2">
+            Moderate – I can handle structure but not extremes
+        </label><br>
+        <label>
+            <input type="radio" name="q7" value="1">
+            High – I need a gentle, sustainable routine
+        </label>
+
+        <!-- Q8 -->
+        <p><strong>8. Are you comfortable doing outdoor workouts even in less convenient conditions?</strong></p>
+        <label>
+            <input type="radio" name="q8" value="3" required>
+            Yes – I’m committed regardless of weather
+        </label><br>
+        <label>
+            <input type="radio" name="q8" value="2">
+            Maybe sometimes, if it’s reasonable
+        </label><br>
+        <label>
+            <input type="radio" name="q8" value="1">
+            I prefer indoor or flexible options only
+        </label>
+
+        <p style="margin-top: 1rem;">
+            <button type="submit" class="nav-btn">Get my challenge</button>
+        </p>
+    </form>
+</div>
+{% endblock %}

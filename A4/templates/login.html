@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Login</h2>
+<p class="small">
+    Demo account:<br>
+    <strong>Email:</strong> test@test.com<br>
+    <strong>Password:</strong> meeps
+</p>
+
+{% if error %}
+    <div class="card" style="border-color: #b91c1c; background: #111827; margin-bottom: 1rem;">
+        <p style="color: #e35050; margin: 0;">{{ error }}</p>
+    </div>
+{% endif %}
+
+<form method="POST">
+    <div class="card">
+        <div class="field">
+            <label for="email">Email</label><br>
+            <input type="email" id="email" name="email" required
+                   style="width: 100%; padding: 0.4rem; border-radius: 0.5rem; border: 1px solid #1f2937;">
+        </div>
+        <br>
+        <div class="field">
+            <label for="password">Password</label><br>
+            <input type="password" id="password" name="password" required
+                   style="width: 100%; padding: 0.4rem; border-radius: 0.5rem; border: 1px solid #1f2937;">
+        </div>
+        <br>
+        <button type="submit" class="btn">Log In</button>
+    </div>
+</form>
+
+<p class="small" style="margin-top: 1rem;">
+    Don’t have an account?
+    <a href="{{ url_for('signup') }}" style="color: #a5b4fc; text-decoration: none;">Sign up here</a>.
+</p>
+{% endblock %}

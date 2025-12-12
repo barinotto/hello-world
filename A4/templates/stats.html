@@ -1,0 +1,98 @@
+<!-- README -->
+<!-- I want to highlight that AI was used agressively Specifically (ChatGPT and Copilot) to help me draft
+ a skeleton. I use soemthing like "Help me create a page to log progress on my html project.
+ I then made my cosmetic edits but also remove code that I do not understand or was not taught in class for the most part.
+ I then look for things that I do like and if I don't understand , then I have AI explain it to me so to the
+ point where I feel confident in explaining to someone else what that peice of code means."-->
+
+{% extends "base.html" %}
+
+{% block content %}
+<div class="card">
+    <h2>Personal Challenge Stats</h2>
+
+    {% if not has_data %}
+        <p>No logs found for your account yet. Log some days first!</p>
+        <p>
+            <a href="{{ url_for('log_progress') }}" class="nav-btn">
+                Log today&apos;s progress &rarr;
+            </a>
+        </p>
+    {% else %}
+        <p><strong>Total daily logs recorded :</strong> {{ total_logs|default(0) }}</p>
+        <p>
+            <strong>Overall challenge completion:</strong>
+            {{ overall_completion_rate|default(0)|round(1) }}%
+            <br>
+            <span style="font-size: 0.9rem; color: #0f1b2b;">
+                This is based on the number of days you have fully completed
+                compared to the total days required for the challenges you&apos;ve started.
+            </span>
+        </p>
+
+        <h3>Progress by Challenge</h3>
+        <p style="font-size: 0.9rem; color: #0f1b2b;">
+            Each row shows how many days you&apos;ve fully completed for that challenge
+            and what percentage that is of the total required days.
+        </p>
+
+        {{ table_html|safe }}
+
+        <!-- 🔹 Simple bar graph (no JavaScript) -->
+        <h3 style="margin-top: 1.5rem;">Visual Progress Graph</h3>
+        <div class="progress-graph">
+            {% for row in per_challenge_data %}
+                <div class="bar-row">
+                    <span class="bar-label">{{ row['Challenge']|default('Unnamed') }}</span>
+                    <div class="bar-track">
+                    </div>
+                    <span class="bar-percent">{{ (row['Completion %']|default(0))|round(1) }}%</span>
+                </div>
+            {% endfor %}
+        </div>
+    {% endif %}
+</div>
+
+<style>
+    .progress-graph {
+        margin-top: 0.75rem;
+        display: flex;
+        flex-direction: column;
+        gap: 0.5rem;
+    }
+
+    .bar-row {
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+    }
+
+    .bar-label {
+        width: 120px;
+        font-size: 0.9rem;
+        font-weight: 600;
+    }
+
+    .bar-track {
+        flex: 1;
+        height: 14px;
+        border-radius: 999px;
+        background: rgba(255, 255, 255, 0.35);
+        overflow: hidden;
+        border: 1px solid rgba(255, 255, 255, 0.6);
+    }
+
+    .bar-fill {
+        height: 100%;
+        border-radius: 999px;
+        background: linear-gradient(90deg, #22c55e, #a3e635);
+    }
+
+    .bar-percent {
+        width: 60px;
+        text-align: right;
+        font-size: 0.85rem;
+        font-weight: 600;
+    }
+</style>
+{% endblock %}

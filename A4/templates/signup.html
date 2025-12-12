@@ -1,0 +1,48 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Sign Up</h2>
+<p class="small">
+    Create an account to take the quiz, log your daily progress, and view your stats.
+</p>
+
+{% if error %}
+    <div class="card" style="border-color: #b91c1c; background: #111827; margin-bottom: 1rem;">
+        <p style="color: #fecaca; margin: 0;">{{ error }}</p>
+    </div>
+{% endif %}
+
+<form method="POST">
+    <div class="card">
+        <div class="field">
+            <label for="name">Name</label><br>
+            <input type="text" id="name" name="name" required
+                   style="width: 100%; padding: 0.4rem; border-radius: 0.5rem; border: 1px solid #1f2937;">
+        </div>
+
+        <div class="field">
+            <label for="email">Email</label><br>
+            <input type="email" id="email" name="email" required
+                   style="width: 100%; padding: 0.4rem; border-radius: 0.5rem; border: 1px solid #1f2937;">
+        </div>
+
+        <div class="field">
+            <label for="password">Password</label><br>
+            <input type="password" id="password" name="password" required
+                   style="width: 100%; padding: 0.4rem; border-radius: 0.5rem; border: 1px solid #1f2937;">
+        </div>
+
+        <div class="field">
+            <label for="confirm_password">Confirm Password</label><br>
+            <input type="password" id="confirm_password" name="confirm_password" required
+                   style="width: 100%; padding: 0.4rem; border-radius: 0.5rem; border: 1px solid #1f2937;">
+        </div>
+
+        <button type="submit" class="btn">Create Account</button>
+    </div>
+</form>
+
+<p class="small" style="margin-top: 1rem;">
+    Already have an account?
+    <a href="{{ url_for('login') }}" style="color: #a5b4fc; text-decoration: none;">Log in here</a>.
+</p>
+{% endblock %}
