@@ -5,13 +5,32 @@
     <title>Ben's WebApp :D</title>
     <style>
         body {
-            background-color: #49ab92;
+            background-color: #34816d; /* Default background for non-admin pages */
             font-family: Arial, sans-serif;
-            max-width: 900px;
+            margin: 0; 
+            padding: 0; 
+            min-height: 100vh;
+        }
+        
+        /* New wrapper to control and center the main content */
+        .app-wrapper {
+            max-width: 1200px;
             margin: 0 auto;
             padding: 1.5rem;
         }
-
+        
+        /* Admin Page Background Override (Step 3: Admin Black Background) */
+        /* This class is applied via the <body> tag when is_admin_page is set in a sub-template */
+        .admin-bg {
+            background-color: #1a1a1a !important; /* Dark gray/black background */
+            color: #f0f0f0; /* Adjust general text color for dark background */
+        }
+        
+        /* Adjust card shadow for dark background for better contrast */
+        .admin-bg .card {
+            box-shadow: 0 4px 15px rgba(255, 255, 255, 0.1);
+        }
+        
         header, nav, main, footer {
             margin-bottom: 1.5rem;
         }
@@ -85,25 +104,29 @@
         }
     </style>
 </head>
-<body>
+<body{% if is_admin_page %} class="admin-bg"{% endif %}> <div class="app-wrapper">  <header style="background: #141d2f; padding: 1rem 2rem; display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #1f2937;">
+        <h1 style="margin: 0; font-size: 1.5rem; color: #54cb60;">75 Day Challenge</h1>
 
-<header style="background: #141d2f; padding: 1rem 2rem; display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #1f2937;">
-    <h1 style="margin: 0; font-size: 1.5rem; color: #54cb60;">75 Day Challenge</h1>
+        <div style="color: #ebeef5; font-size: 0.9rem;">
+            {% if session.get("user_email") %}
+                Logged in as <strong>{{ session.get("user_name") }}</strong>
+                &nbsp;|&nbsp;
+                <a href="{{ url_for('logout') }}" style="color: #a5b4fc; text-decoration: none;">Logout</a>
+            {% else %}
+                <a href="{{ url_for('login') }}" style="color: #a5b4fc; text-decoration: none;">Login</a>
+                &nbsp;|&nbsp;
+                <a href="{{ url_for('signup') }}" style="color: #a5b4fc; text-decoration: none;">Sign Up</a>
+                &nbsp;|&nbsp;
+                <a href="{{ url_for('admin_login') }}" style= "color: #a39d78; text-decoration: none;">Admin</a>
+            {% endif %}
+        </div>
+    </header>
 
-    <div style="color: #ebeef5; font-size: 0.9rem;">
-        {% if session.get("user_email") %}
-            Logged in as <strong>{{ session.get("user_name") }}</strong>
-            &nbsp;|&nbsp;
-            <a href="{{ url_for('logout') }}" style="color: #a5b4fc; text-decoration: none;">Logout</a>
-        {% else %}
-            <a href="{{ url_for('login') }}" style="color: #a5b4fc; text-decoration: none;">Login</a>
-            &nbsp;|&nbsp;
-            <a href="{{ url_for('signup') }}" style="color: #a5b4fc; text-decoration: none;">Sign Up</a>
-        {% endif %}
-    </div>
-</header>
-
-<nav style="
+    {# -------------------------------------------------------------------------------- #}
+    {# STEP 1: WRAP THE NAVIGATION BAR IN THE 'navbar' BLOCK #}
+    {# -------------------------------------------------------------------------------- #}
+    {% block navbar %}
+    <nav style="
     padding: 0.75rem 1rem;
     border-radius: 14px;
     background: rgba(255, 255, 255, 0.15);
@@ -111,22 +134,40 @@
     -webkit-backdrop-filter: blur(18px);
     border: 1px solid rgba(255, 255, 255, 0.25);
 ">
-    <a href="{{ url_for('index') }}" class="nav-btn">Home</a>
+    
+    {# Set the admin status based on the correct email #}
+{% set is_admin = (session.get("user_email") == "admin@test.com") %} 
 
-    {% if session.get("user_email") %}
-        <a href="{{ url_for('quiz') }}" class="nav-btn">Take Quiz</a>
+{# Links for ALL users, based on login status #}
+{% if session.get("user_email") %}
+    
+    {# Links for REGULAR users ONLY #}
+    {% if not is_admin %}
+        <a href="{{ url_for('index') }}" class="nav-btn">Home</a>
         <a href="{{ url_for('log_progress') }}" class="nav-btn">Log Progress</a>
         <a href="{{ url_for('stats') }}" class="nav-btn">View Stats</a>
+    
+    {# Links for ADMIN ONLY #}
+    {% else %}
+        <a href="{{ url_for('admin_stats') }}" class="nav-btn nav-btn-active" style="background: rgba(255, 215, 0, 0.4); color: #000;">Admin Dashboard</a>
     {% endif %}
+
+{% else %}
+    {# Links for LOGGED-OUT users - HOME BUTTON REMOVED #}
+    {# <a href="{{ url_for('index') }}" class="nav-btn">Home</a> #}
+{% endif %}
+
 </nav>
+    {% endblock %}
+    {# -------------------------------------------------------------------------------- #}
 
-<main>
-    {% block content %}{% endblock %}
-</main>
+    <main>
+        {% block content %}{% endblock %}
+    </main>
 
-<footer style="text-align: center;">
-    <p>&copy; {{ 2025 }} Ben Barinotto ITM_352 :D</p>
-</footer>
+    <footer style="text-align: center;">
+        <p>&copy; {{ 2025 }} Ben Barinotto ITM_352 :D</p>
+    </footer>
 
-</body>
+</div> </body>
 </html>

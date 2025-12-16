@@ -1,38 +1,54 @@
 {% extends "base.html" %}
-{% block content %}
-<h2>Login</h2>
-<p class="small">
-    Demo account:<br>
-    <strong>Email:</strong> test@test.com<br>
-    <strong>Password:</strong> meeps
-</p>
 
-{% if error %}
-    <div class="card" style="border-color: #b91c1c; background: #111827; margin-bottom: 1rem;">
-        <p style="color: #e35050; margin: 0;">{{ error }}</p>
-    </div>
-{% endif %}
-
-<form method="POST">
-    <div class="card">
-        <div class="field">
-            <label for="email">Email</label><br>
-            <input type="email" id="email" name="email" required
-                   style="width: 100%; padding: 0.4rem; border-radius: 0.5rem; border: 1px solid #1f2937;">
-        </div>
-        <br>
-        <div class="field">
-            <label for="password">Password</label><br>
-            <input type="password" id="password" name="password" required
-                   style="width: 100%; padding: 0.4rem; border-radius: 0.5rem; border: 1px solid #1f2937;">
-        </div>
-        <br>
-        <button type="submit" class="btn">Log In</button>
-    </div>
-</form>
-
-<p class="small" style="margin-top: 1rem;">
-    Don’t have an account?
-    <a href="{{ url_for('signup') }}" style="color: #a5b4fc; text-decoration: none;">Sign up here</a>.
-</p>
+{#  This overrides the 'navbar' block from base.html and leaves it empty #}
+{% block navbar %}
 {% endblock %}
+
+{% block content %}
+    <div style="display: flex; justify-content: center; align-items: flex-start;">
+        
+        {# Apply the .card class for the glassmorphism effect #}
+        <div class="card" style="width: 100%; max-width: 400px; padding: 2rem; margin-top: 50px;">
+            
+            <h2 style="margin-top: 0; color: #540626;">User Login</h2>
+            <p style="color: #f0f0f0;">Log in to track your 75 Day Challenge progress.</p>
+            
+            {# Display flash messages (e.g., login failure) #}
+            {% with messages = get_flashed_messages() %}
+                {% if messages %}
+                    <ul style="list-style: none; padding: 0;">
+                        {% for message in messages %}
+                            <li style="color: #ff5555; background: rgba(255, 0, 0, 0.15); padding: 0.5rem; border-radius: 8px; margin-bottom: 10px;">
+                                {{ message }}
+                            </li>
+                        {% endfor %}
+                    </ul>
+                {% endif %}
+            {% endwith %}
+
+            <form method="POST">
+                <div style="margin-bottom: 1rem;">
+                    <label for="email" style="display: block; margin-bottom: 0.5rem; color: #fff;">Email</label>
+                    <input type="email" id="email" name="email" required 
+                        style="width: 100%; padding: 0.75rem; border: 1px solid rgba(255, 255, 255, 0.4); border-radius: 8px; background: rgba(0, 0, 0, 0.1); color: #fff;">
+                </div>
+                <div style="margin-bottom: 1.5rem;">
+                    <label for="password" style="display: block; margin-bottom: 0.5rem; color: #fff;">Password</label>
+                    <input type="password" id="password" name="password" required
+                        style="width: 100%; padding: 0.75rem; border: 1px solid rgba(255, 255, 255, 0.4); border-radius: 8px; background: rgba(0, 0, 0, 0.1); color: #fff;">
+                </div>
+                
+                <button type="submit" 
+                    class="nav-btn" 
+                    style="width: 100%; background: #54cb60; color: #141d2f; border-color: #54cb60; font-weight: bold; padding: 0.75rem 1rem;">
+                    Log In
+                </button>
+            </form>
+
+            <p style="text-align: center; margin-top: 1.5rem; color: #ccc;">
+                <a href="{{ url_for('signup') }}" style="color: #1330c3; text-decoration: none;">Need an account? Sign Up &rarr;</a>
+            </p>
+
+        </div>
+    </div>
+{% endblock content %}

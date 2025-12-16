@@ -1,0 +1,44 @@
+{% set is_admin_page = True %} {# <-- NEW: Sets the flag for base.html to trigger the dark background #}
+{% extends "base.html" %}
+
+{% block content %}
+    <h2 style="color: #ffffff;"> Admin Dashboard</h2>
+    <p style="color: #ffffff;">Full site statistics and user log overview.</p>
+
+    {% if not has_data %}
+        <div class="card" style="padding: 2rem;">
+            <p>No log data found in <code>data/logs.csv</code> yet.</p>
+        </div>
+    {% else %}
+
+        <h3 style="color: #ffffff; margin-top: 2rem;"> Global Summary</h3>
+        <div style="display: flex; gap: 1.5rem; justify-content: space-between;">
+            
+            <div class="card" style="flex: 1; text-align: center;">
+                <h5 style="color: #49ab92;">Total Logs Recorded</h5>
+                <p style="font-size: 2rem; font-weight: bold; color: #141d2f;">{{ total_logs }}</p>
+            </div>
+
+            <div class="card" style="flex: 1; text-align: center;">
+                <h5 style="color: #49ab92;">Unique Users</h5>
+                <p style="font-size: 2rem; font-weight: bold; color: #141d2f;">{{ unique_users }}</p>
+            </div>
+
+            <div class="card" style="flex: 1; text-align: center;">
+                <h5 style="color: #49ab92;">Overall Completion</h5>
+                <p style="font-size: 2rem; font-weight: bold; color: #54cb60;">{{ overall_completion_rate }}%</p>
+            </div>
+        </div>
+
+        <h3 style="color: #ffffff; margin-top: 2rem;"> Challenge Popularity</h3>
+        <div class="card">
+            {{ challenge_counts_html | replace('class="table"', 'class="table"') | safe }}
+        </div>
+
+        <h3 style="color: #ffffff; margin-top: 2rem;"> User Activity Summary</h3>
+        <div class="card">
+            {{ user_activity_html | replace('class="table"', 'class="table"') | safe }}
+        </div>
+
+    {% endif %}
+{% endblock content %}

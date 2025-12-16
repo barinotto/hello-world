@@ -1,0 +1,84 @@
+{
+    "test@test.com": {
+        "password": "meeps",
+        "name": "Test User"
+    },
+    "admin@test.com": {
+        "password": "1",
+        "name": "Admin"
+    },
+    "place@place.com": {
+        "password": "1",
+        "name": "place"
+    },
+    "test2@test2.com": {
+        "password": "1",
+        "name": "test2"
+    },
+    "plswork@plswork.com": {
+        "password": "1",
+        "name": "plswork"
+    },
+    "hi@hi.com": {
+        "password": "hi",
+        "name": "hi"
+    },
+    "k@k.com": {
+        "password": "k",
+        "name": "k",
+        "quiz_complete": true,
+        "challenge_level": "75 Medium"
+    },
+    "a@a.com": {
+        "password": "a",
+        "name": "a"
+    },
+    "b@b.com": {
+        "password": "b",
+        "name": "b",
+        "quiz_complete": true,
+        "challenge_level": "75 Medium"
+    },
+    "s@s.com": {
+        "password": "s",
+        "name": "s",
+        "quiz_complete": true,
+        "challenge_level": "75 Medium"
+    },
+    "benji@benji.com": {
+        "password": "benji",
+        "name": "Benji",
+        "quiz_complete": true,
+        "challenge_level": "75 Hard"
+    },
+    "m@m.com": {
+        "password": "m",
+        "name": "m",
+        "quiz_complete": true,
+        "challenge_level": "75 Soft"
+    },
+    "l@l.com": {
+        "password": "l",
+        "name": "l",
+        "quiz_complete": true,
+        "challenge_level": "75 Medium"
+    },
+    "ben@ben.com": {
+        "password": "ben",
+        "name": "Ben",
+        "quiz_complete": true,
+        "challenge_level": "75 Medium"
+    },
+    "q@1.com": {
+        "password": "q",
+        "name": "q",
+        "quiz_complete": true,
+        "challenge_level": "75 Medium"
+    },
+    "lol@lol.com": {
+        "password": "1",
+        "name": "Ben",
+        "quiz_complete": true,
+        "challenge_level": "75 Medium"
+    }
+}

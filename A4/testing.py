@@ -17,3 +17,11 @@
 # I tested that logs don't appear globally and will only show you your personal stats.
 # I have some issues on my stats.html where is says it's expecting a css property value but the page still loads fine for the visual graph
 # Will need to look into that later.
+
+# Now that I have started to add the admin page, I updated the code but nothing appeared different. I switched over to Google Gemini for assistance as
+# ChatGPT has been very slow recently.
+
+# I finally found the issue with my progress bar in my stats.html page. I was mixing jinja in their and the langauge it was using for the progress bar was not recognizing jinja syntax.
+# So I changed the language to be jinja and now it doesn't flag any errors and still works as expeceted visually.
+
+

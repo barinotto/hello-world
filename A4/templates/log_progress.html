@@ -1,0 +1,70 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="card">
+    <h2>Log Today&apos;s Progress</h2>
+    
+    <p style="font-weight: bold; color: #060404; border-bottom: 2px solid #eee; padding-bottom: 5px;">
+        Your Challenge: {{ user_challenge_name }}
+    </p>
+
+    <form method="post" action="{{ url_for('log_progress') }}" id="log-form">
+        
+        <p>
+            <label for="date"><strong>Date:</strong></label><br>
+            <input type="date" id="date" name="date" value="{{ today | default(None) }}" max="{{ today | default(None) }}">
+            <span style="font-size: 0.85rem; color: #0f1b2b;">
+                (Leave blank to use today&apos;s date)
+            </span>
+        </p>
+
+        <hr>
+
+        <p><strong>Required tasks for today:</strong></p>
+
+        <p style="margin-bottom: 0.5rem;">
+            <button type="button" class="nav-btn" id="toggle-all-btn">
+                Select all
+            </button>
+        </p>
+
+        {% for task in user_challenge_tasks %}
+            <label>
+                <input type="checkbox" name="{{ task.key }}" class="task-checkbox">
+                {{ task.description }}
+            </label><br>
+        {% endfor %}
+        <p style="margin-top: 1rem;">
+            <button type="submit" class="nav-btn">Save today&apos;s log</button>
+        </p>
+    </form>
+</div>
+
+<script>
+    // Simple select/deselect all logic
+    const toggleBtn = document.getElementById("toggle-all-btn");
+    const checkboxes = document.querySelectorAll(".task-checkbox");
+
+    if (toggleBtn) {
+        toggleBtn.addEventListener("click", function () {
+            // Check if at least one is unchecked
+            let allChecked = true;
+            checkboxes.forEach(cb => {
+                if (!cb.checked) {
+                    allChecked = false;
+                }
+            });
+
+            if (allChecked) {
+                // If all are checked, uncheck all
+                checkboxes.forEach(cb => cb.checked = false);
+                toggleBtn.textContent = "Select all";
+            } else {
+                // If some/none are checked, check all
+                checkboxes.forEach(cb => cb.checked = true);
+                toggleBtn.textContent = "Deselect all";
+            }
+        });
+    }
+</script>
+{% endblock %}

@@ -1,0 +1,55 @@
+{% set is_admin_page = True %} {# Flag to trigger the dark background #}
+{% extends "base.html" %}
+
+{# This overrides the 'navbar' block from base.html and leaves it empty #}
+{% block navbar %}
+{% endblock %}
+
+{% block content %}
+    <div style="display: flex; justify-content: center; align-items: flex-start;">
+        
+        {# Apply the .card class for the glassmorphism effect #}
+        <div class="card" style="width: 100%; max-width: 400px; padding: 2rem; margin-top: 50px;">
+            
+            <h2 style="margin-top: 0; color: #54cb60;">Admin Login</h2>
+            <p style="color: #f0f0f0;">Access the site administration dashboard.</p>
+            
+            {# Display flash messages (e.g., login failure) #}
+            {% with messages = get_flashed_messages() %}
+                {% if messages %}
+                    <ul style="list-style: none; padding: 0;">
+                        {% for message in messages %}
+                            <li style="color: #ff5555; background: rgba(255, 0, 0, 0.15); padding: 0.5rem; border-radius: 8px; margin-bottom: 10px;">
+                                {{ message }}
+                            </li>
+                        {% endfor %}
+                    </ul>
+                {% endif %}
+            {% endwith %}
+
+            <form method="POST">
+                <div style="margin-bottom: 1rem;">
+                    <label for="email" style="display: block; margin-bottom: 0.5rem; color: #fff;">Email</label>
+                    <input type="email" id="email" name="email" required 
+                        style="width: 100%; padding: 0.75rem; border: 1px solid rgba(255, 255, 255, 0.4); border-radius: 8px; background: rgba(0, 0, 0, 0.1); color: #fff;">
+                </div>
+                <div style="margin-bottom: 1.5rem;">
+                    <label for="password" style="display: block; margin-bottom: 0.5rem; color: #fff;">Password</label>
+                    <input type="password" id="password" name="password" required
+                        style="width: 100%; padding: 0.75rem; border: 1px solid rgba(255, 255, 255, 0.4); border-radius: 8px; background: rgba(0, 0, 0, 0.1); color: #fff;">
+                </div>
+                
+                <button type="submit" 
+                    class="nav-btn" 
+                    style="width: 100%; background: #54cb60; color: #141d2f; border-color: #54cb60; font-weight: bold; padding: 0.75rem 1rem;">
+                    Log In
+                </button>
+            </form>
+
+            <p style="text-align: center; margin-top: 1.5rem; color: #ccc;">
+                <a href="{{ url_for('login') }}" style="color: #a5b4fc; text-decoration: none;">&larr; Back to User Login</a>
+            </p>
+
+        </div>
+    </div>
+{% endblock content %}

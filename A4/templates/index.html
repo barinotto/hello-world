@@ -2,10 +2,39 @@
 
 {% block content %}
 <div class="card"
-    style="text-align: center; color:rgb(49, 27, 3);">
-    <h2>Aloha!</h2>
-    <p>This web app helps you decide if you should follow a <strong>75 Hard</strong>, <strong>Medium</strong>, or <strong>Soft</strong> style challenge.</p>
-    <p>Take a short quiz, get a recommendation, and then log your daily progress.</p>
-    <p><a href="{{ url_for('quiz') }}">Start the quiz &rarr;</a></p>
+    style="text-align: center; color: #141d2f; padding: 20px;">
+    
+    <h2>🌺 Aloha {{ session['user_name']|default('User') }}! 🌺</h2>
+    <hr>
+    
+    {% if quiz_complete %}
+        <p style="font-size: 1.1rem; margin-bottom: 25px;">
+            You've already set your challenge! Ready to tackle today?
+        </p>
+        
+        <div style="display: flex; justify-content: center; gap: 20px;">
+            <a href="{{ url_for('log_progress') }}" class="nav-btn primary-btn" 
+               style="background-color: #4CAF50; border-color: #4CAF50;">
+                Log Today's Progress &rarr;
+            </a>
+            <a href="{{ url_for('stats') }}" class="nav-btn secondary-btn"
+               style="background-color: #2196F3; border-color: #2196F3;">
+                View My Stats &rarr;
+            </a>
+        </div>
+        
+    {% else %}
+        <p style="font-size: 1.1rem; margin-bottom: 25px;">
+            Before you begin tracking your progress, let's take a quick quiz to determine the best challenge level for you: 
+            <strong>75 Hard, Medium, or Soft.</strong>
+        </p>
+        
+        <a href="{{ url_for('quiz') }}" class="nav-btn primary-btn"
+           style="background-color: #ff2f00; border-color: #850505; display: inline-block;">
+            Start Challenge Quiz Now &rarr;
+        </a>
+        
+    {% endif %}
+
 </div>
 {% endblock %}
